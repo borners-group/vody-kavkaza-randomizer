@@ -807,7 +807,7 @@
 
         <div class="meta-row">
           <div class="count-pill" id="count-pill">👥 Участников: 16</div>
-          <div class="fair-pill">🛡️ Честный Crypto RNG</div>
+          <div class="fair-pill">🛡️ Честный розыгрыш</div>
         </div>
 
         <!-- MODE 1: DRUM -->
@@ -937,7 +937,7 @@
     <div class="winner-badge" id="modal-place">🏆 ПОБЕДИТЕЛЬ №1</div>
     <div class="winner-name" id="modal-winner">@username</div>
     <div class="winner-prize" id="modal-prize">🎁 2 бутыли горной воды 19 л + электропомпа</div>
-    <div class="winner-stamp" id="modal-stamp">Воды Кавказа · Астрахань · Crypto RNG</div>
+    <div class="winner-stamp" id="modal-stamp">Воды Кавказа · Астрахань</div>
     <div class="winner-actions">
       <button class="w-btn primary" id="btn-next-spin">🎉 Крутить дальше</button>
       <button class="w-btn secondary" id="btn-copy-win">📋 Скопировать</button>
@@ -1279,7 +1279,6 @@
     box.innerHTML = winners.map((w, i) => `
       <div class="history-row">
         <div><span class="place">🏆 #${i + 1}</span> &nbsp;${escapeHtml(w.name)}</div>
-        <span class="time">${w.time}</span>
       </div>
     `).join('');
   }
@@ -1468,7 +1467,7 @@
     spinning = true;
     btnSpin.disabled = true;
     btnSpin.textContent = '🔢 Выбираем счастливый номер...';
-    numSub.textContent = 'Честный алгоритм Crypto RNG в работе...';
+    numSub.textContent = 'Выбираем счастливый билет...';
     numDisp.classList.remove('pop');
     setHostState('spinning');
 
@@ -1485,7 +1484,7 @@
         numDisp.textContent = `№ ${winNum}`;
         numDisp.classList.add('pop');
         numSub.textContent = '🎉 Победитель определён!';
-        finishWin(`Комментарий / Билет № ${winNum}`, -1, `№${winNum}`);
+        finishWin(`Билет № ${winNum}`, -1, `№${winNum}`);
         return;
       }
       if (elapsed >= nextTickAt) {
@@ -1528,7 +1527,7 @@
     $('modal-place').textContent = `🏆 ПОБЕДИТЕЛЬ №${winners.length}`;
     $('modal-winner').textContent = winnerName;
     $('modal-prize').textContent = `🎁 ${prizeInput.value.trim() || 'Приз от «Вод Кавказа»'}`;
-    $('modal-stamp').textContent = `Воды Кавказа · Астрахань · ${nowStr} · Crypto RNG`;
+    $('modal-stamp').textContent = 'Воды Кавказа · Астрахань';
     $('winner-card').classList.remove('screenshot-clean');
     $('winner-modal').classList.add('open');
 
@@ -1742,13 +1741,13 @@
   $('btn-copy-win').addEventListener('click', () => {
     const w = winners[winners.length - 1];
     if (!w) return;
-    const txt = `🏆 Итоги розыгрыша «Воды Кавказа» (Астрахань)!\nПобедитель №${winners.length}: ${w.name}\n🎁 Приз: ${w.prize}\n🕒 ${w.fullTime}`;
+    const txt = `🏆 Итоги розыгрыша «Воды Кавказа» (Астрахань)!\nПобедитель №${winners.length}: ${w.name}\n🎁 Приз: ${w.prize}`;
     navigator.clipboard?.writeText(txt).then(() => showToast('Итоги скопированы!')).catch(() => showToast('Скопируйте текст вручную'));
   });
   $('btn-copy-all').addEventListener('click', () => {
     if (!winners.length) { showToast('Пока нет победителей'); return; }
     const lines = ['🏆 Итоги розыгрыша «Воды Кавказа» (Астрахань):', ''];
-    winners.forEach((w, i) => lines.push(`${i + 1}. ${w.name} — ${w.prize} (${w.time})`));
+    winners.forEach((w, i) => lines.push(`${i + 1}. ${w.name} — ${w.prize}`));
     navigator.clipboard?.writeText(lines.join('\n')).then(() => showToast('Все итоги скопированы!')).catch(() => {});
   });
   $('btn-reset-hist').addEventListener('click', () => {
