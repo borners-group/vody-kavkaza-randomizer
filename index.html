@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Розыгрыш · Воды Кавказа — Астрахань</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A4DA2'/%3E%3Cpolygon points='8,46 28,16 34,46' fill='%23FFFFFF'/%3E%3Cpolygon points='28,16 44,46 34,46' fill='%2338BDF8'/%3E%3Cpolygon points='32,46 46,24 56,46' fill='%237DD3FC'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600;700;900&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-top: #052659;
+    --bg-mid: #0A4DA2;
+    --bg-bot: #0D74C9;
+    --accent: #0A4DA2;
+    --accent-bright: #0EA5E9;
+    --cta-a: #FF4D5A;
+    --cta-b: #D92638;
+    --cta-shadow: rgba(217, 38, 56, 0.45);
+    --gold: #FBBF24;
+    --surface: #FFFFFF;
+    --surface-soft: #F3F7FC;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --border: rgba(10, 77, 162, 0.14);
+    --halo-left: rgba(56, 189, 248, 0.42);
+    --halo-right: rgba(255, 255, 255, 0.34);
+  }
+
+  body.theme-ny {
+    --bg-top: #07193B;
+    --bg-mid: #0E2F6B;
+    --bg-bot: #19488F;
+    --accent: #0A4DA2;
+    --accent-bright: #38BDF8;
+    --cta-a: #F59E0B;
+    --cta-b: #DC2626;
+    --cta-shadow: rgba(220, 38, 38, 0.50);
+    --gold: #FDE047;
+    --halo-left: rgba(253, 224, 71, 0.34);
+    --halo-right: rgba(251, 191, 36, 0.32);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    min-height: 100%;
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #FFFFFF;
+    background: linear-gradient(168deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+    overflow-x: hidden;
+  }
+
+  /* Ambient Canvas & Caucasus Horizon */
+  #bg-canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  #confetti-canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 60;
+  }
+
+  .mountain-horizon {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 240px;
+    pointer-events: none; z-index: 1; opacity: 0.24;
+    background-repeat: no-repeat; background-position: bottom center; background-size: cover;
+  }
+
+  /* Festive String Lights (visible in NY theme) */
+  .garland {
+    position: fixed; top: 0; left: 0; right: 0; height: 34px;
+    pointer-events: none; z-index: 12; opacity: 0; transition: opacity 0.45s ease;
+    display: flex; justify-content: space-around; align-items: flex-start; padding-top: 4px;
+  }
+  body.theme-ny .garland { opacity: 1; }
+  .bulb {
+    width: 11px; height: 15px; border-radius: 50% 50% 55% 55%;
+    animation: twinkle 1.9s infinite ease-in-out alternate;
+  }
+  .bulb:nth-child(4n+1) { background: #FDE047; box-shadow: 0 0 14px 3px rgba(253,224,71,0.85); animation-delay: 0s; }
+  .bulb:nth-child(4n+2) { background: #38BDF8; box-shadow: 0 0 14px 3px rgba(56,189,248,0.85); animation-delay: 0.45s; }
+  .bulb:nth-child(4n+3) { background: #FB7185; box-shadow: 0 0 14px 3px rgba(251,113,133,0.85); animation-delay: 0.9s; }
+  .bulb:nth-child(4n+4) { background: #34D399; box-shadow: 0 0 14px 3px rgba(52,211,153,0.85); animation-delay: 1.3s; }
+  @keyframes twinkle {
+    0% { opacity: 0.55; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1.12); }
+  }
+
+  /* Main App Shell */
+  .app-shell {
+    position: relative; z-index: 5;
+    max-width: 1380px; margin: 0 auto;
+    padding: 16px 20px 32px;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    transition: max-width 0.35s ease, padding 0.35s ease;
+  }
+
+  /* Stories 9:16 Recording Frame Mode (Desktop helper) */
+  body.stories-mode {
+    background: #031129;
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px 0;
+  }
+  body.stories-mode .app-shell {
+    width: 440px; max-width: 440px; min-height: 782px;
+    border-radius: 36px;
+    background: linear-gradient(168deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+    box-shadow: 0 32px 90px rgba(0,0,0,0.65), 0 0 0 2px rgba(255,255,255,0.16);
+    padding: 12px 13px 16px;
+    overflow: visible;
+  }
+
+  /* Top Toolbar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .brand-cluster {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #FFFFFF; color: #0F172A;
+    padding: 8px 16px 8px 12px; border-radius: 999px;
+    box-shadow: 0 10px 26px rgba(3, 18, 48, 0.28);
+  }
+  .brand-name {
+    font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 14px;
+    letter-spacing: 0.03em; line-height: 1.05; color: #0A4DA2;
+  }
+  .brand-city {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.28);
+    backdrop-filter: blur(8px);
+    padding: 8px 14px; border-radius: 999px;
+    font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .pin-dot { width: 8px; height: 8px; border-radius: 50%; background: #FF4D5A; box-shadow: 0 0 8px #FF4D5A; }
+
+  .toolbar-actions {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  }
+  .pill-btn {
+    border: 1px solid rgba(255,255,255,0.26);
+    background: rgba(255,255,255,0.13);
+    backdrop-filter: blur(10px);
+    color: #FFFFFF; font-family: 'Golos Text', sans-serif;
+    font-size: 13px; font-weight: 700;
+    padding: 8px 13px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.2s ease;
+  }
+  .pill-btn:hover { background: rgba(255,255,255,0.23); transform: translateY(-1px); }
+  .pill-btn.active {
+    background: #FFFFFF; color: #0A4DA2; border-color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(3, 18, 48, 0.25);
+  }
+
+  /* Title & Prize Hero Banner */
+  .hero-header {
+    text-align: center;
+    margin-bottom: 14px;
+    position: relative; z-index: 6;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 999px;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #E0F2FE; margin-bottom: 8px;
+  }
+  body.theme-ny .hero-kicker {
+    background: rgba(253, 224, 71, 0.18); border-color: rgba(253, 224, 71, 0.45); color: #FEF08A;
+  }
+  .hero-title {
+    font-family: 'Unbounded', sans-serif; font-weight: 900;
+    font-size: clamp(22px, 3.1vw, 38px);
+    line-height: 1.12; letter-spacing: -0.01em;
+    text-shadow: 0 6px 24px rgba(3, 18, 48, 0.35);
+    outline: none; border-radius: 10px; padding: 2px 8px; display: inline-block;
+  }
+  .hero-title:focus { background: rgba(255,255,255,0.14); }
+  .prize-strip {
+    margin-top: 8px;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.16), rgba(255,255,255,0.24), rgba(255,255,255,0.16));
+    border: 1.5px solid rgba(255,255,255,0.34);
+    padding: 7px 18px; border-radius: 14px;
+    font-size: 15px; font-weight: 700; color: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(4, 20, 52, 0.22);
+  }
+  .prize-strip b { color: #FDE047; font-weight: 900; }
+
+  /* ================= MAIN STAGE: HOSTS + MACHINE ================= */
+  .stage-grid {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr) 270px;
+    align-items: end;
+    gap: 14px;
+    position: relative;
+    flex: 1;
+  }
+
+  /* Host Columns (Lednik left, Anna right) */
+  .host-col {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    min-height: 460px;
+    user-select: none;
+  }
+  .host-halo {
+    position: absolute; bottom: 24px; width: 230px; height: 260px; border-radius: 50%;
+    filter: blur(42px); z-index: 0; transition: all 0.4s ease;
+  }
+  .host-col.left .host-halo { background: var(--halo-left); }
+  .host-col.right .host-halo { background: var(--halo-right); }
+
+  .host-bubble {
+    position: relative; z-index: 4;
+    background: #FFFFFF; color: #0F172A;
+    padding: 10px 14px; border-radius: 18px;
+    font-size: 13px; font-weight: 700; line-height: 1.28; text-align: center;
+    max-width: 235px; margin-bottom: 10px;
+    box-shadow: 0 14px 30px rgba(4, 18, 48, 0.28);
+    border: 2px solid rgba(10, 77, 162, 0.14);
+    transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), opacity 0.25s ease;
+  }
+  .host-bubble::after {
+    content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%) rotate(45deg);
+    width: 14px; height: 14px; background: #FFFFFF;
+    border-right: 2px solid rgba(10, 77, 162, 0.14); border-bottom: 2px solid rgba(10, 77, 162, 0.14);
+  }
+  .host-bubble .who {
+    display: block; font-size: 10px; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 0.08em; color: #0A4DA2; margin-bottom: 2px;
+  }
+
+  .host-img-wrap {
+    position: relative; z-index: 2;
+    width: 100%; display: flex; justify-content: center; align-items: flex-end;
+    animation: gentleFloat 4.2s ease-in-out infinite;
+  }
+  .host-col.right .host-img-wrap { animation-delay: -2.1s; }
+  .host-img {
+    max-height: 410px; max-width: 100%; width: auto; object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(3, 14, 38, 0.45));
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+    transform-origin: bottom center;
+    -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  }
+
+  /* Excited states while spinning / winning */
+  body.is-spinning .host-img-wrap { animation: hypeBounce 0.46s ease-in-out infinite; }
+  body.is-spinning .host-col.right .host-img-wrap { animation-delay: 0.23s; }
+  body.is-winner .host-img { transform: scale(1.06) translateY(-6px); }
+  body.is-winner .host-bubble { transform: scale(1.06); border-color: #FBBF24; }
+
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes hypeBounce {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(-1.6deg); }
+  }
+
+  .host-tag {
+    position: relative; z-index: 5; margin-top: -14px;
+    background: #0F172A; color: #FFFFFF;
+    padding: 5px 14px; border-radius: 999px;
+    font-family: 'Unbounded', sans-serif; font-size: 11px; font-weight: 700;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+    white-space: nowrap;
+  }
+  .host-tag span { color: #7DD3FC; }
+
+  /* ================= CENTER MACHINE CARD ================= */
+  .machine-card {
+    position: relative; z-index: 6;
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 32px;
+    padding: 20px 22px 22px;
+    box-shadow: 0 30px 70px rgba(3, 18, 52, 0.42), 0 0 0 4px rgba(255,255,255,0.22);
+    overflow: hidden;
+  }
+  .machine-card::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(10, 77, 162, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10, 77, 162, 0.035) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .machine-inner { position: relative; z-index: 2; }
+
+  /* Mode Switcher Tabs */
+  .mode-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    background: #E9F0F8; padding: 5px; border-radius: 18px;
+    margin-bottom: 16px;
+  }
+  .mode-tab {
+    border: none; background: transparent; color: #475569;
+    font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 800;
+    padding: 10px 8px; border-radius: 14px; cursor: pointer;
+    transition: all 0.22s ease; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .mode-tab.active {
+    background: #0A4DA2; color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(10, 77, 162, 0.30);
+  }
+
+  /* Stats & Fairness Row */
+  .meta-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .count-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #E0F2FE; color: #0369A1;
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 800;
+  }
+  .fair-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #ECFDF5; color: #047857;
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  }
+
+  /* ---- MODE 1: ICE SLOT DRUM ---- */
+  .drum-viewport {
+    position: relative;
+    height: 290px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, #072A63 0%, #0B499B 50%, #072A63 100%);
+    border: 3px solid #0A4DA2;
+    box-shadow: inset 0 18px 34px rgba(3, 14, 38, 0.58), inset 0 -18px 34px rgba(3, 14, 38, 0.58);
+    overflow: hidden;
+  }
+  .drum-track {
+    position: absolute; left: 0; right: 0; top: 0;
+    will-change: transform;
+  }
+  .drum-item {
+    height: 68px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 0 36px;
+    font-family: 'Unbounded', sans-serif; font-weight: 800;
+    font-size: clamp(16px, 2.2vw, 24px);
+    color: rgba(255, 255, 255, 0.72);
+    text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: color 0.15s ease, transform 0.15s ease;
+  }
+  .drum-item .idx-badge {
+    font-family: 'Golos Text', sans-serif; font-size: 13px; font-weight: 800;
+    background: rgba(255,255,255,0.16); color: #BAE6FD;
+    padding: 3px 9px; border-radius: 8px; flex-shrink: 0;
+  }
+  .drum-item.is-selected {
+    color: #FFFFFF;
+    text-shadow: 0 2px 14px rgba(253, 224, 71, 0.65);
+  }
+  .drum-item.is-selected .idx-badge {
+    background: #FDE047; color: #0F172A;
+  }
+
+  /* Center Highlight Laser Window */
+  .drum-window {
+    position: absolute; left: 10px; right: 10px; top: 50%; height: 74px;
+    transform: translateY(-50%);
+    border-radius: 18px;
+    border: 3px solid #FDE047;
+    background: linear-gradient(90deg, rgba(253,224,71,0.12), rgba(255,255,255,0.14), rgba(253,224,71,0.12));
+    box-shadow: 0 0 28px rgba(253, 224, 71, 0.35), inset 0 0 18px rgba(255,255,255,0.18);
+    pointer-events: none; z-index: 4;
+  }
+  .drum-ptr-l, .drum-ptr-r {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 0; height: 0; z-index: 6; pointer-events: none;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45));
+  }
+  .drum-ptr-l {
+    left: 2px;
+    border-top: 14px solid transparent; border-bottom: 14px solid transparent;
+    border-left: 18px solid #FF4D5A;
+  }
+  .drum-ptr-r {
+    right: 2px;
+    border-top: 14px solid transparent; border-bottom: 14px solid transparent;
+    border-right: 18px solid #FF4D5A;
+  }
+  .drum-fade-t, .drum-fade-b {
+    position: absolute; left: 0; right: 0; height: 84px; pointer-events: none; z-index: 3;
+  }
+  .drum-fade-t { top: 0; background: linear-gradient(180deg, rgba(6,33,80,0.92), rgba(6,33,80,0)); }
+  .drum-fade-b { bottom: 0; background: linear-gradient(0deg, rgba(6,33,80,0.92), rgba(6,33,80,0)); }
+
+  /* ---- MODE 2: LUCKY WHEEL ---- */
+  .wheel-stage {
+    position: relative; display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    padding: 8px 0 4px;
+  }
+  .wheel-wrap {
+    position: relative; width: 326px; height: 326px; max-width: 82vw; max-height: 82vw;
+  }
+  #wheel-canvas {
+    width: 100%; height: 100%; display: block;
+    filter: drop-shadow(0 16px 32px rgba(7, 36, 86, 0.34));
+  }
+  .wheel-pointer {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    z-index: 10; transform-origin: 50% 8px;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35));
+    transition: transform 0.06s ease-out;
+  }
+
+  /* ---- MODE 3: RANDOM NUMBER (1 - N) ---- */
+  .number-stage {
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    height: 290px; border-radius: 24px;
+    background: linear-gradient(155deg, #072A63 0%, #0E5AC0 100%);
+    border: 3px solid #0A4DA2;
+    padding: 20px; position: relative; overflow: hidden;
+  }
+  .number-range-inputs {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+    background: rgba(255,255,255,0.14); padding: 8px 16px; border-radius: 16px;
+    color: #FFFFFF; font-size: 14px; font-weight: 700;
+  }
+  .number-range-inputs input {
+    width: 84px; text-align: center; padding: 6px 8px; border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.35); background: #FFFFFF; color: #0F172A;
+    font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 800; outline: none;
+  }
+  .number-display {
+    font-family: 'Unbounded', sans-serif; font-weight: 900;
+    font-size: clamp(64px, 9vw, 108px); line-height: 1;
+    color: #FFFFFF;
+    text-shadow: 0 8px 30px rgba(253, 224, 71, 0.55);
+    letter-spacing: -0.02em;
+    transition: transform 0.12s ease;
+  }
+  .number-display.pop { transform: scale(1.14); color: #FDE047; }
+  .number-sub {
+    margin-top: 12px; font-size: 13px; font-weight: 700; color: #BAE6FD; letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* GIANT JUICY SPIN BUTTON */
+  .spin-row {
+    margin-top: 16px; display: flex; gap: 10px; align-items: stretch;
+  }
+  .spin-btn {
+    flex: 1; border: none; cursor: pointer;
+    border-radius: 20px; padding: 18px 22px;
+    background: linear-gradient(180deg, var(--cta-a) 0%, var(--cta-b) 100%);
+    color: #FFFFFF;
+    font-family: 'Unbounded', sans-serif; font-size: clamp(16px, 2vw, 21px); font-weight: 900;
+    letter-spacing: 0.03em; text-transform: uppercase;
+    box-shadow: 0 14px 32px var(--cta-shadow), inset 0 2px 1px rgba(255,255,255,0.45), 0 5px 0 #991B1B;
+    transition: all 0.14s ease;
+    position: relative; overflow: hidden;
+  }
+  .spin-btn::after {
+    content: ''; position: absolute; top: 0; left: -60%; width: 45%; height: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.34), rgba(255,255,255,0));
+    transform: skewX(-24deg);
+    animation: btnSheen 3.2s infinite ease-in-out;
+  }
+  @keyframes btnSheen {
+    0%, 60% { left: -60%; }
+    100% { left: 135%; }
+  }
+  .spin-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+  .spin-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 6px 16px var(--cta-shadow), 0 2px 0 #991B1B; }
+  .spin-btn:disabled { opacity: 0.72; cursor: not-allowed; filter: grayscale(0.15); }
+
+  /* Subtle Bottles Showcase Ribbon inside bottom of card */
+  .bottles-ribbon {
+    margin-top: 14px; padding-top: 12px;
+    border-top: 1.5px dashed rgba(10, 77, 162, 0.16);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .bottles-mini {
+    display: flex; align-items: flex-end; gap: 6px;
+  }
+  .bottles-mini img {
+    height: 46px; width: auto;
+    filter: drop-shadow(0 4px 6px rgba(10, 48, 104, 0.22));
+    transition: transform 0.2s ease;
+  }
+  .bottles-mini img:hover { transform: translateY(-4px) scale(1.08); }
+  .card-contacts {
+    text-align: right; font-size: 12px; font-weight: 700; color: #334155; line-height: 1.35;
+  }
+  .card-contacts b {
+    font-family: 'Unbounded', sans-serif; font-size: 13px; color: #0A4DA2; display: block;
+  }
+
+  /* ================= COLLAPSIBLE PARTICIPANTS & SETTINGS PANEL ================= */
+  .control-panel {
+    margin-top: 18px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #0F172A;
+    border-radius: 26px;
+    padding: 20px 22px;
+    box-shadow: 0 20px 50px rgba(3, 18, 48, 0.30);
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+    transition: all 0.3s ease;
+  }
+  body.clean-record .control-panel { display: none; }
+
+  .panel-title {
+    font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 800; color: #0A4DA2;
+    margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;
+  }
+  textarea#participants-input {
+    width: 100%; height: 168px; padding: 12px 14px;
+    border-radius: 16px; border: 2px solid #CBD5E1;
+    font-family: 'Golos Text', sans-serif; font-size: 14px; font-weight: 600; color: #0F172A;
+    resize: vertical; outline: none; line-height: 1.45;
+  }
+  textarea#participants-input:focus { border-color: #0A4DA2; box-shadow: 0 0 0 3px rgba(10,77,162,0.12); }
+
+  .tool-chips {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px;
+  }
+  .chip-btn {
+    border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #1E293B;
+    padding: 7px 12px; border-radius: 11px;
+    font-family: 'Golos Text', sans-serif; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .chip-btn:hover { background: #E0F2FE; border-color: #0284C7; color: #0369A1; }
+
+  .settings-stack { display: flex; flex-direction: column; gap: 11px; }
+  .field label {
+    display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 4px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .field input[type="text"], .field select {
+    width: 100%; padding: 10px 12px; border-radius: 12px;
+    border: 2px solid #CBD5E1; font-family: 'Golos Text', sans-serif;
+    font-size: 14px; font-weight: 700; color: #0F172A; outline: none; background: #FFFFFF;
+  }
+  .field input[type="text"]:focus, .field select:focus { border-color: #0A4DA2; }
+
+  .check-row {
+    display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; color: #1E293B;
+    cursor: pointer; user-select: none;
+  }
+  .check-row input { width: 18px; height: 18px; accent-color: #0A4DA2; }
+
+  /* History Log */
+  .history-box {
+    margin-top: 8px; padding-top: 10px; border-top: 1.5px solid #E2E8F0;
+  }
+  .history-list {
+    display: flex; flex-direction: column; gap: 6px; max-height: 115px; overflow-y: auto;
+    margin-top: 6px;
+  }
+  .history-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: #F1F5F9; padding: 7px 11px; border-radius: 11px;
+    font-size: 13px; font-weight: 700; color: #0F172A;
+  }
+  .history-row .place { color: #0A4DA2; font-family: 'Unbounded', sans-serif; font-size: 11px; }
+  .history-row .time { color: #64748B; font-size: 11px; font-weight: 600; }
+
+  /* ================= WINNER CELEBRATION MODAL ================= */
+  .winner-backdrop {
+    position: fixed; inset: 0; z-index: 55;
+    background: rgba(4, 17, 42, 0.78);
+    backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+  }
+  .winner-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .winner-card {
+    position: relative; width: 100%; max-width: 520px;
+    background: linear-gradient(165deg, #FFFFFF 0%, #EFF6FF 100%);
+    color: #0F172A; border-radius: 34px;
+    padding: 26px 24px 24px; text-align: center;
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55), 0 0 0 4px #FDE047;
+    transform: scale(0.84) translateY(20px);
+    transition: transform 0.42s cubic-bezier(.34,1.56,.64,1);
+    overflow: hidden;
+  }
+  .winner-backdrop.open .winner-card { transform: scale(1) translateY(0); }
+
+  .winner-hosts-mini {
+    display: flex; justify-content: center; align-items: flex-end; gap: 14px;
+    margin-bottom: 10px;
+  }
+  .winner-hosts-mini img {
+    height: 136px; width: auto; object-fit: contain;
+    filter: drop-shadow(0 10px 18px rgba(10, 48, 104, 0.30));
+    -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 86%, transparent 100%);
+  }
+  .winner-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: linear-gradient(90deg, #0A4DA2, #0EA5E9); color: #FFFFFF;
+    padding: 7px 18px; border-radius: 999px;
+    font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 800;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .winner-name {
+    margin: 14px 0 8px;
+    font-family: 'Unbounded', sans-serif; font-weight: 900;
+    font-size: clamp(24px, 5.2vw, 38px); line-height: 1.12;
+    color: #0A4DA2; word-break: break-word;
+  }
+  .winner-prize {
+    display: inline-block; background: #FEF3C7; color: #92400E; border: 1.5px solid #FCD34D;
+    padding: 7px 16px; border-radius: 12px; font-size: 14px; font-weight: 800;
+  }
+  .winner-stamp {
+    margin-top: 10px; font-size: 12px; font-weight: 600; color: #64748B;
+  }
+  .winner-actions {
+    margin-top: 18px; display: flex; gap: 9px; justify-content: center; flex-wrap: wrap;
+  }
+  .w-btn {
+    border: none; border-radius: 14px; padding: 12px 18px; cursor: pointer;
+    font-family: 'Golos Text', sans-serif; font-size: 14px; font-weight: 800;
+    transition: transform 0.15s ease;
+  }
+  .w-btn:hover { transform: translateY(-1px); }
+  .w-btn.primary { background: #0A4DA2; color: #FFFFFF; box-shadow: 0 8px 20px rgba(10,77,162,0.32); }
+  .w-btn.secondary { background: #E2E8F0; color: #0F172A; }
+  .winner-card.screenshot-clean .winner-actions { display: none; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #0F172A; color: #FFFFFF; padding: 11px 20px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; z-index: 80; opacity: 0; pointer-events: none;
+    transition: all 0.25s ease; box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ================= RESPONSIVE & 9:16 STORIES LAYOUT ================= */
+  @media (max-width: 1060px) {
+    .app-shell { padding: 10px 12px 24px; }
+    .topbar { margin-bottom: 8px; gap: 6px; }
+    .brand-badge { padding: 6px 12px 6px 9px; gap: 7px; }
+    .brand-name { font-size: 12.5px; }
+    .brand-city { padding: 6px 10px; font-size: 10.5px; }
+    .pill-btn { padding: 6px 10px; font-size: 11.5px; }
+    .hero-header { margin-bottom: 8px; }
+    .hero-kicker { padding: 4px 12px; font-size: 10.5px; margin-bottom: 5px; }
+    .hero-title { font-size: clamp(19px, 5vw, 26px); }
+    .prize-strip { margin-top: 6px; padding: 5px 12px; font-size: 12.5px; border-radius: 12px; }
+    .stage-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 6px;
+    }
+    .host-col { min-height: 146px; }
+    .host-col.left { grid-column: 1; grid-row: 1; }
+    .host-col.right { grid-column: 2; grid-row: 1; }
+    .machine-card { grid-column: 1 / -1; grid-row: 2; padding: 13px 13px 14px; border-radius: 24px; }
+    .host-img { max-height: 138px; }
+    .host-halo { width: 115px; height: 120px; }
+    .host-bubble { font-size: 10.5px; padding: 6px 9px; max-width: 175px; margin-bottom: 5px; border-radius: 14px; }
+    .host-tag { font-size: 9.5px; padding: 3px 9px; margin-top: -10px; }
+    .mode-tabs { margin-bottom: 10px; padding: 4px; }
+    .mode-tab { padding: 8px 6px; font-size: 12px; }
+    .meta-row { margin-bottom: 8px; }
+    .count-pill, .fair-pill { padding: 4px 10px; font-size: 11px; }
+    .drum-viewport, .number-stage { height: 204px; border-radius: 18px; }
+    .wheel-wrap { width: 246px; height: 246px; }
+    .spin-row { margin-top: 12px; }
+    .spin-btn { padding: 14px 18px; font-size: 15px; border-radius: 16px; }
+    .bottles-ribbon { margin-top: 10px; padding-top: 8px; }
+    .bottles-mini img { height: 36px; }
+    .control-panel { grid-template-columns: 1fr; margin-top: 12px; }
+  }
+
+  /* Stories 9:16 forced compact vertical stack even on desktop */
+  body.stories-mode .topbar { margin-bottom: 7px; gap: 6px; }
+  body.stories-mode .brand-badge { padding: 6px 11px 6px 9px; gap: 6px; }
+  body.stories-mode .brand-name { font-size: 12px; }
+  body.stories-mode .hero-header { margin-bottom: 7px; }
+  body.stories-mode .hero-kicker { padding: 4px 11px; font-size: 10px; margin-bottom: 4px; }
+  body.stories-mode .stage-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 6px;
+  }
+  body.stories-mode .host-col { min-height: 142px; }
+  body.stories-mode .host-col.left { grid-column: 1; grid-row: 1; }
+  body.stories-mode .host-col.right { grid-column: 2; grid-row: 1; }
+  body.stories-mode .machine-card { grid-column: 1 / -1; grid-row: 2; padding: 12px 13px 13px; border-radius: 24px; }
+  body.stories-mode .host-img { max-height: 136px; }
+  body.stories-mode .host-halo { width: 110px; height: 110px; }
+  body.stories-mode .host-bubble { font-size: 10px; padding: 5px 8px; max-width: 185px; margin-bottom: 4px; border-radius: 13px; }
+  body.stories-mode .host-tag { font-size: 9.5px; padding: 3px 9px; margin-top: -10px; }
+  body.stories-mode .hero-title { font-size: 19px; }
+  body.stories-mode .prize-strip { margin-top: 5px; font-size: 12px; padding: 4px 11px; }
+  body.stories-mode .mode-tabs { margin-bottom: 9px; padding: 4px; }
+  body.stories-mode .mode-tab { padding: 8px 6px; font-size: 12px; }
+  body.stories-mode .meta-row { margin-bottom: 8px; }
+  body.stories-mode .count-pill, body.stories-mode .fair-pill { padding: 4px 10px; font-size: 11px; }
+  body.stories-mode .drum-viewport, body.stories-mode .number-stage { height: 204px; border-radius: 18px; }
+  body.stories-mode .wheel-wrap { width: 240px; height: 240px; }
+  body.stories-mode .spin-row { margin-top: 10px; }
+  body.stories-mode .spin-btn { padding: 13px 16px; font-size: 14.5px; border-radius: 16px; }
+  body.stories-mode .bottles-ribbon { margin-top: 9px; padding-top: 8px; }
+  body.stories-mode .control-panel { grid-template-columns: 1fr; padding: 14px; margin-top: 12px; }
+  body.stories-mode .brand-city { display: none; }
+  body.stories-mode .pill-btn { padding: 5px 9px; font-size: 11px; }
+  body.stories-mode .bottles-mini img { height: 34px; }
+</style>
+</head>
+<body class="theme-ny">
+<canvas id="bg-canvas"></canvas>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Twinkling Holiday Garland (visible in NY 2027 theme) -->
+<div class="garland" aria-hidden="true">
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+</div>
+
+<!-- Subtle Caucasus Silhouette Horizon -->
+<svg class="mountain-horizon" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,240 L0,165 L140,75 L270,150 L430,40 L595,148 L750,55 L930,155 L1110,28 L1285,138 L1440,65 L1440,240 Z" fill="#FFFFFF"/>
+</svg>
+
+<div class="app-shell">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand-cluster">
+      <div class="brand-badge">
+        <svg width="34" height="22" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="48,290 256,36 296,290" fill="#0A4DA2"/>
+          <polygon points="256,36 426,290 296,290" fill="#38BDF8"/>
+          <polygon points="256,36 220,126 262,102 290,144 318,128" fill="#FFFFFF"/>
+          <polygon points="292,290 436,104 468,290" fill="#073A7D"/>
+          <polygon points="436,104 592,290 468,290" fill="#7DD3FC"/>
+          <path d="M 48,318 C 192,374 448,374 592,318 C 464,412 176,412 48,318 Z" fill="#0EA5E9"/>
+        </svg>
+        <span class="brand-name">ВОДЫ КАВКАЗА</span>
+      </div>
+      <div class="brand-city"><span class="pin-dot"></span>АСТРАХАНЬ</div>
+    </div>
+
+    <div class="toolbar-actions">
+      <button class="pill-btn active" id="btn-theme" title="Сменить оформление">🎄 Новый год</button>
+      <button class="pill-btn" id="btn-stories" title="Формат 9:16 для записи Сторис">📱 9:16</button>
+      <button class="pill-btn" id="btn-record" title="Скрыть настройки для чистой записи экрана">🎬 Запись</button>
+      <button class="pill-btn active" id="btn-sound" title="Включить/выключить звук">🔊 Звук</button>
+    </div>
+  </header>
+
+  <!-- HERO GIVEAWAY HEADER -->
+  <section class="hero-header">
+    <div class="hero-kicker">🏔️ Официальный розыгрыш · @vodakavkaza30</div>
+    <div>
+      <h1 class="hero-title" id="display-title" contenteditable="true" spellcheck="false">Новогодний розыгрыш · Воды Кавказа</h1>
+    </div>
+    <div class="prize-strip">
+      <span>🎁 Приз:</span>
+      <b id="display-prize">2 бутыли горной воды 19 л + электропомпа</b>
+    </div>
+  </section>
+
+  <!-- MAIN 3-COLUMN STAGE: LEDNIK | MACHINE | ANNA -->
+  <main class="stage-grid">
+    <!-- LEFT HOST: LEDNIK -->
+    <aside class="host-col left">
+      <div class="host-halo"></div>
+      <div class="host-bubble" id="lednik-bubble">
+        <span class="who">Ледник-Здоровяк</span>
+        <span id="lednik-speech">Готов крутить со всей мощью Кавказа! ❄️</span>
+      </div>
+      <div class="host-img-wrap">
+        <img class="host-img" id="lednik-img" src="assets/lednik_ny.webp" alt="Ледник-Здоровяк" />
+      </div>
+      <div class="host-tag">Ледник <span>· Маскот</span></div>
+    </aside>
+
+    <!-- CENTER RANDOMIZER MACHINE -->
+    <section class="machine-card">
+      <div class="machine-inner">
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" data-mode="drum">🎰 Барабан</button>
+          <button class="mode-tab" data-mode="wheel">🎡 Колесо</button>
+          <button class="mode-tab" data-mode="number">🔢 От 1 до N</button>
+        </div>
+
+        <div class="meta-row">
+          <div class="count-pill" id="count-pill">👥 Участников: 16</div>
+          <div class="fair-pill">🛡️ Честный Crypto RNG</div>
+        </div>
+
+        <!-- MODE 1: DRUM -->
+        <div class="drum-viewport" id="view-drum">
+          <div class="drum-fade-t"></div>
+          <div class="drum-fade-b"></div>
+          <div class="drum-ptr-l"></div>
+          <div class="drum-ptr-r"></div>
+          <div class="drum-window"></div>
+          <div class="drum-track" id="drum-track"></div>
+        </div>
+
+        <!-- MODE 2: WHEEL -->
+        <div class="wheel-stage" id="view-wheel">
+          <div class="wheel-wrap">
+            <svg class="wheel-pointer" id="wheel-pointer" width="38" height="44" viewBox="0 0 38 44">
+              <path d="M19 42 L4 10 C2 5 6 1 11 1 L27 1 C32 1 36 5 34 10 Z" fill="#FF4D5A" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="19" cy="12" r="4.5" fill="#FDE047"/>
+            </svg>
+            <canvas id="wheel-canvas" width="660" height="660"></canvas>
+          </div>
+        </div>
+
+        <!-- MODE 3: RANDOM NUMBER -->
+        <div class="number-stage" id="view-number">
+          <div class="number-range-inputs">
+            <span>От</span>
+            <input type="number" id="num-min" value="1" min="0" max="999999" />
+            <span>до</span>
+            <input type="number" id="num-max" value="250" min="1" max="999999" />
+          </div>
+          <div class="number-display" id="number-display">000</div>
+          <div class="number-sub" id="number-sub">Нажмите «Запустить», чтобы выбрать номер</div>
+        </div>
+
+        <div class="spin-row">
+          <button class="spin-btn" id="btn-spin">⚡ Запустить розыгрыш!</button>
+        </div>
+
+        <div class="bottles-ribbon">
+          <div class="bottles-mini">
+            <img src="assets/bottle_piligrim.webp" alt="Пилигрим" title="Пилигрим" />
+            <img src="assets/bottle_kubay.webp" alt="КуБай" title="КуБай" />
+            <img src="assets/bottle_istoki.webp" alt="Истоки Домбая" title="Истоки Домбая" />
+            <img src="assets/bottle_sozv.webp" alt="Созвездие Гор" title="Созвездие Гор" />
+          </div>
+          <div class="card-contacts">
+            <b>48-55-48 · 72-72-77</b>
+            <span>WA / MAX: +7 908 612-72-77</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT HOST: ANNA SERGEEVNA -->
+    <aside class="host-col right">
+      <div class="host-halo"></div>
+      <div class="host-bubble" id="anna-bubble">
+        <span class="who">Анна Сергеевна</span>
+        <span id="anna-speech">Желаю удачи каждому участнику! ✨</span>
+      </div>
+      <div class="host-img-wrap">
+        <img class="host-img" id="anna-img" src="assets/anna_ny.webp" alt="Анна Сергеевна" />
+      </div>
+      <div class="host-tag">Анна С. <span>· Основательница</span></div>
+    </aside>
+  </main>
+
+  <!-- PARTICIPANTS & SETTINGS PANEL (Hidden cleanly in Record Mode) -->
+  <section class="control-panel" id="control-panel">
+    <div>
+      <div class="panel-title">
+        <span>📝 Список участников (каждый с новой строки)</span>
+        <span id="panel-count" style="font-size:12px; color:#64748B;">16 чел.</span>
+      </div>
+      <textarea id="participants-input" placeholder="Вставьте @ники из Instagram или имена (по одному в строке)..."></textarea>
+      <div class="tool-chips">
+        <button class="chip-btn" id="btn-dedupe">✨ Убрать дубли</button>
+        <button class="chip-btn" id="btn-shuffle">🔀 Перемешать</button>
+        <button class="chip-btn" id="btn-demo">📋 Пример</button>
+        <button class="chip-btn" id="btn-clear">🗑 Очистить</button>
+      </div>
+    </div>
+
+    <div class="settings-stack">
+      <div class="panel-title"><span>⚙️ Настройки розыгрыша</span></div>
+      <div class="field">
+        <label for="input-prize">Название приза</label>
+        <input type="text" id="input-prize" value="2 бутыли горной воды 19 л + электропомпа" />
+      </div>
+      <div class="field">
+        <label for="select-duration">Интрига (длительность прокрутки)</label>
+        <select id="select-duration">
+          <option value="4200">⚡ Быстро (4 сек)</option>
+          <option value="6500" selected>🔥 Сочная интрига (6.5 сек — идеально для Сторис)</option>
+          <option value="9000">🎬 Максимум саспенса (9 сек)</option>
+        </select>
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="chk-exclude" checked />
+        <span>Исключать победителя из следующего круга</span>
+      </label>
+
+      <div class="history-box">
+        <div class="panel-title" style="margin-bottom:4px;">
+          <span>🏆 Победители (<span id="hist-count">0</span>)</span>
+          <div style="display:flex; gap:6px;">
+            <button class="chip-btn" id="btn-copy-all" style="padding:4px 9px;">📋 Копировать</button>
+            <button class="chip-btn" id="btn-reset-hist" style="padding:4px 9px;">Сброс</button>
+          </div>
+        </div>
+        <div class="history-list" id="history-list">
+          <div style="font-size:12px; color:#94A3B8; padding:6px 2px;">Пока никто не выбран — нажмите «Запустить розыгрыш!»</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- WINNER CELEBRATION MODAL -->
+<div class="winner-backdrop" id="winner-modal">
+  <div class="winner-card" id="winner-card">
+    <div class="winner-hosts-mini">
+      <img id="modal-lednik" src="assets/lednik_ny.webp" alt="Ледник" />
+      <img id="modal-anna" src="assets/anna_ny.webp" alt="Анна Сергеевна" />
+    </div>
+    <div class="winner-badge" id="modal-place">🏆 ПОБЕДИТЕЛЬ №1</div>
+    <div class="winner-name" id="modal-winner">@username</div>
+    <div class="winner-prize" id="modal-prize">🎁 2 бутыли горной воды 19 л + электропомпа</div>
+    <div class="winner-stamp" id="modal-stamp">Воды Кавказа · Астрахань · Crypto RNG</div>
+    <div class="winner-actions">
+      <button class="w-btn primary" id="btn-next-spin">🎉 Крутить дальше</button>
+      <button class="w-btn secondary" id="btn-copy-win">📋 Скопировать</button>
+      <button class="w-btn secondary" id="btn-shot-mode">📸 Чистый скрин</button>
+      <button class="w-btn secondary" id="btn-close-modal">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Скопировано!</div>
+
+<script>
+(() => {
+  const DEMO_LIST = [
+    "@ekaterina_astrakhan",
+    "@dmitry_volga30",
+    "@marina_krasnova",
+    "@alexey_30rus",
+    "@olga_solnceva",
+    "@sergey_kaspiy",
+    "@natalia_mamina",
+    "@igor_astrakhan",
+    "@svetlana_dom30",
+    "@anton_kavkaz",
+    "@tatyana_belova",
+    "@maxim_volga",
+    "@irina_sokolova30",
+    "@roman_astrakhan",
+    "@yulia_vesna",
+    "@pavel_30region"
+  ];
+
+  // State
+  let mode = 'drum';          // 'drum' | 'wheel' | 'number'
+  let theme = 'ny';           // 'ny' | 'classic'
+  let soundOn = true;
+  let spinning = false;
+  let winners = [];
+  let wheelAngle = 0;
+
+  // Elements
+  const $ = id => document.getElementById(id);
+  const inputEl = $('participants-input');
+  const prizeInput = $('input-prize');
+  const displayPrize = $('display-prize');
+  const displayTitle = $('display-title');
+  const durSelect = $('select-duration');
+  const chkExclude = $('chk-exclude');
+  const btnSpin = $('btn-spin');
+  const drumTrack = $('drum-track');
+  const wheelCanvas = $('wheel-canvas');
+  const wheelCtx = wheelCanvas.getContext('2d');
+  const wheelPtr = $('wheel-pointer');
+  const numMin = $('num-min');
+  const numMax = $('num-max');
+  const numDisp = $('number-display');
+  const numSub = $('number-sub');
+  const lednikSpeech = $('lednik-speech');
+  const annaSpeech = $('anna-speech');
+
+  // Cryptographically secure unbiased integer in [0, maxExclusive)
+  function cryptoRandInt(maxExclusive) {
+    if (maxExclusive <= 1) return 0;
+    const arr = new Uint32Array(1);
+    const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive;
+    let r;
+    do {
+      window.crypto.getRandomValues(arr);
+      r = arr[0];
+    } while (r >= limit);
+    return r % maxExclusive;
+  }
+
+  // ================= WEB AUDIO API (CRISP MECHANICAL TICKS + ALPINE CHIME — ZERO BUBBLE POPS!) =================
+  let audioCtx = null;
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playMechanicalTick(intensity = 1.0) {
+    if (!soundOn) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    // Crisp dry wooden/crystal detent click (short filtered noise burst, zero pitch-sweep bubble!)
+    const bufLen = Math.floor(ctx.sampleRate * 0.018);
+    const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufLen; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.22));
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 1650 + Math.random() * 220;
+    bp.Q.value = 3.2;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.24 * intensity, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+
+    noise.connect(bp).connect(gain).connect(ctx.destination);
+    noise.start(now);
+
+    // Subtle crisp triangle transient body (short 24ms wooden peg click, constant frequency)
+    const osc = ctx.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(880, now);
+    const og = ctx.createGain();
+    og.gain.setValueAtTime(0.07 * intensity, now);
+    og.gain.exponentialRampToValueAtTime(0.001, now + 0.024);
+    osc.connect(og).connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.026);
+  }
+
+  function playVictoryChime() {
+    if (!soundOn) return;
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    // Sparkling alpine major-9th glockenspiel arpeggio + warm celebratory chord
+    const notes = [523.25, 659.25, 783.99, 987.77, 1046.50, 1318.51];
+    notes.forEach((freq, i) => {
+      const st = now + i * 0.075;
+      const osc = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc2.type = 'sine';
+      osc.frequency.setValueAtTime(freq, st);
+      osc2.frequency.setValueAtTime(freq * 2, st);
+
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.linearRampToValueAtTime(0.14, st + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0008, st + 1.15);
+
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.0001, st);
+      g2.gain.linearRampToValueAtTime(0.04, st + 0.015);
+      g2.gain.exponentialRampToValueAtTime(0.0008, st + 0.65);
+
+      osc.connect(g).connect(ctx.destination);
+      osc2.connect(g2).connect(ctx.destination);
+      osc.start(st); osc.stop(st + 1.2);
+      osc2.start(st); osc2.stop(st + 0.7);
+    });
+  }
+
+  // ================= PARTICIPANTS HELPERS =================
+  function getParticipants() {
+    return inputEl.value
+      .split(/\r?\n/)
+      .map(s => s.trim())
+      .filter(Boolean);
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem('vk_rand_list', inputEl.value);
+      localStorage.setItem('vk_rand_prize', prizeInput.value);
+      localStorage.setItem('vk_rand_title', displayTitle.textContent);
+      localStorage.setItem('vk_rand_winners', JSON.stringify(winners));
+    } catch (_) {}
+  }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem('vk_rand_list');
+      inputEl.value = saved !== null ? saved : DEMO_LIST.join('\n');
+      const sp = localStorage.getItem('vk_rand_prize');
+      if (sp) { prizeInput.value = sp; displayPrize.textContent = sp; }
+      const st = localStorage.getItem('vk_rand_title');
+      if (st) displayTitle.textContent = st;
+      const sw = localStorage.getItem('vk_rand_winners');
+      if (sw) winners = JSON.parse(sw);
+    } catch (_) {
+      inputEl.value = DEMO_LIST.join('\n');
+    }
+  }
+
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // ================= RENDER DRUM (STATIC READY VIEW) =================
+  const ITEM_H = 68;
+  function renderStaticDrum() {
+    const list = getParticipants();
+    drumTrack.innerHTML = '';
+    if (!list.length) {
+      drumTrack.style.transform = 'translateY(111px)';
+      drumTrack.innerHTML = '<div class="drum-item is-selected">Добавьте участников ниже 👇</div>';
+      return;
+    }
+    // Show clean centered preview around top items
+    const preview = [];
+    for (let i = 0; i < Math.max(8, list.length); i++) {
+      preview.push({ idx: (i % list.length) + 1, name: list[i % list.length] });
+    }
+    preview.forEach((it, k) => {
+      const div = document.createElement('div');
+      div.className = 'drum-item' + (k === 2 ? ' is-selected' : '');
+      div.innerHTML = `<span class="idx-badge">#${it.idx}</span><span>${escapeHtml(it.name)}</span>`;
+      drumTrack.appendChild(div);
+    });
+    const centerOffset = (drumTrack.parentElement.clientHeight / 2) - (ITEM_H / 2) - 2 * ITEM_H;
+    drumTrack.style.transform = `translate3d(0, ${centerOffset}px, 0)`;
+  }
+
+  // ================= RENDER LUXURY WHEEL =================
+  const WHEEL_PALETTE = [
+    '#0A4DA2', '#0EA5E9', '#E63946', '#1E3A8A',
+    '#0284C7', '#F59E0B', '#0F4C81', '#2563EB'
+  ];
+
+  function drawWheel(angleRad = wheelAngle, highlightIdx = -1) {
+    const ctx = wheelCtx;
+    const W = wheelCanvas.width, H = wheelCanvas.height;
+    const cx = W / 2, cy = H / 2, R = W / 2 - 22;
+    ctx.clearRect(0, 0, W, H);
+
+    const raw = getParticipants();
+    // Cap visible wheel slices at 36 for clean legibility (for huge lists Drum mode is auto-recommended)
+    const list = raw.length ? raw.slice(0, 36) : ['Добавьте', 'участников', 'Воды', 'Кавказа'];
+    const n = list.length;
+    const arc = (Math.PI * 2) / n;
+
+    // Outer metallic cobalt ring
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, R + 16, 0, Math.PI * 2);
+    const ringGrad = ctx.createLinearGradient(0, 0, W, H);
+    ringGrad.addColorStop(0, '#0F172A');
+    ringGrad.addColorStop(0.5, '#1E40AF');
+    ringGrad.addColorStop(1, '#0F172A');
+    ctx.fillStyle = ringGrad;
+    ctx.fill();
+
+    // Glowing rim bulbs
+    const bulbCount = 24;
+    const phase = Math.floor(Date.now() / 320) % 2;
+    for (let i = 0; i < bulbCount; i++) {
+      const a = (i / bulbCount) * Math.PI * 2;
+      const bx = cx + Math.cos(a) * (R + 8);
+      const by = cy + Math.sin(a) * (R + 8);
+      ctx.beginPath();
+      ctx.arc(bx, by, 4.2, 0, Math.PI * 2);
+      const lit = (i % 2 === phase);
+      ctx.fillStyle = lit ? '#FDE047' : 'rgba(255,255,255,0.38)';
+      ctx.fill();
+    }
+
+    // Slices
+    ctx.translate(cx, cy);
+    ctx.rotate(angleRad);
+    for (let i = 0; i < n; i++) {
+      const a0 = i * arc - Math.PI / 2;
+      const a1 = a0 + arc;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, R, a0, a1);
+      ctx.closePath();
+      ctx.fillStyle = (i === highlightIdx) ? '#FDE047' : WHEEL_PALETTE[i % WHEEL_PALETTE.length];
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+      ctx.stroke();
+
+      // Label
+      ctx.save();
+      ctx.rotate(a0 + arc / 2);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = (i === highlightIdx) ? '#0F172A' : '#FFFFFF';
+      const fSize = n > 20 ? 15 : n > 12 ? 19 : 23;
+      ctx.font = `800 ${fSize}px "Golos Text", sans-serif`;
+      let lbl = list[i];
+      if (lbl.length > 15) lbl = lbl.slice(0, 14) + '…';
+      ctx.fillText(lbl, R - 20, 0);
+      ctx.restore();
+    }
+
+    // Center hub
+    ctx.beginPath();
+    ctx.arc(0, 0, 44, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#0A4DA2';
+    ctx.stroke();
+
+    // Mini mountain triangle emblem in hub
+    ctx.beginPath();
+    ctx.moveTo(-20, 10); ctx.lineTo(-2, -16); ctx.lineTo(10, 10); ctx.closePath();
+    ctx.fillStyle = '#0A4DA2'; ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(2, 10); ctx.lineTo(13, -7); ctx.lineTo(22, 10); ctx.closePath();
+    ctx.fillStyle = '#0EA5E9'; ctx.fill();
+    ctx.restore();
+  }
+
+  // ================= UPDATE UI COUNTS & HISTORY =================
+  function refreshAll() {
+    const list = getParticipants();
+    if (mode === 'number') {
+      const mn = parseInt(numMin.value, 10) || 1;
+      const mx = Math.max(mn, parseInt(numMax.value, 10) || 100);
+      $('count-pill').textContent = `🔢 Диапазон: ${mn} — ${mx} (${mx - mn + 1})`;
+    } else {
+      $('count-pill').textContent = `👥 Участников: ${list.length}`;
+    }
+    $('panel-count').textContent = `${list.length} чел.`;
+    renderStaticDrum();
+    drawWheel();
+    renderHistory();
+    saveState();
+  }
+
+  function renderHistory() {
+    $('hist-count').textContent = winners.length;
+    const box = $('history-list');
+    if (!winners.length) {
+      box.innerHTML = '<div style="font-size:12px; color:#94A3B8; padding:6px 2px;">Пока никто не выбран — нажмите «Запустить розыгрыш!»</div>';
+      return;
+    }
+    box.innerHTML = winners.map((w, i) => `
+      <div class="history-row">
+        <div><span class="place">🏆 #${i + 1}</span> &nbsp;${escapeHtml(w.name)}</div>
+        <span class="time">${w.time}</span>
+      </div>
+    `).join('');
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  // ================= HOST REACTIONS =================
+  const LEDNIK_SPIN = [
+    'Ууух, погнали! Крутим со всей мощью Кавказа! ⚡',
+    'Мороз по коже! Кто же заберёт горную воду?! ❄️',
+    'Держитесь крепче — уже почти остановился! 🏔️'
+  ];
+  const ANNA_SPIN = [
+    'Держим кулачки за каждого из Астрахани! 🤞✨',
+    'Вот-вот узнаем нашего счастливчика! 💧',
+    'Как волнительно! Кому улыбнётся удача? 🎉'
+  ];
+
+  function setHostState(state, winnerName = '') {
+    document.body.classList.remove('is-spinning', 'is-winner');
+    if (state === 'spinning') {
+      document.body.classList.add('is-spinning');
+      lednikSpeech.textContent = LEDNIK_SPIN[cryptoRandInt(LEDNIK_SPIN.length)];
+      annaSpeech.textContent = ANNA_SPIN[cryptoRandInt(ANNA_SPIN.length)];
+    } else if (state === 'winner') {
+      document.body.classList.add('is-winner');
+      lednikSpeech.textContent = `ЕСТЬ ПОБЕДИТЕЛЬ! ${winnerName} — поздравляю! 🎉❄️`;
+      annaSpeech.textContent = `Ура!! ${winnerName}, ждём вас в директе за призом! 🎁`;
+    } else {
+      lednikSpeech.textContent = theme === 'ny'
+        ? 'С наступающим! Готов крутить праздничный розыгрыш! 🎅❄️'
+        : 'Готов крутить со всей мощью Кавказа! ❄️';
+      annaSpeech.textContent = 'Желаю удачи каждому участнику из Астрахани! ✨';
+    }
+  }
+
+  // ================= MAIN SPIN DISPATCHER =================
+  function startSpin() {
+    if (spinning) return;
+    ensureAudio();
+
+    if (mode === 'number') {
+      spinNumber();
+      return;
+    }
+
+    const list = getParticipants();
+    if (list.length < 2) {
+      showToast('Добавьте хотя бы 2 участников в список!');
+      return;
+    }
+
+    if (mode === 'drum') spinDrum(list);
+    else spinWheel(list);
+  }
+
+  function spinDrum(list) {
+    spinning = true;
+    btnSpin.disabled = true;
+    btnSpin.textContent = '❄️ Выбираем победителя...';
+    setHostState('spinning');
+
+    const winnerIdx = cryptoRandInt(list.length);
+    const winnerName = list[winnerIdx];
+    const duration = parseInt(durSelect.value, 10) || 6500;
+
+    // Build long seamless reel ending cleanly on winner at index targetPos
+    const totalSlots = Math.max(54, Math.min(96, Math.round(duration / 85)));
+    const targetPos = totalSlots - 5;
+    const reel = [];
+    for (let i = 0; i < totalSlots; i++) {
+      if (i === targetPos) {
+        reel.push({ idx: winnerIdx + 1, name: winnerName });
+      } else {
+        const r = cryptoRandInt(list.length);
+        reel.push({ idx: r + 1, name: list[r] });
+      }
+    }
+
+    drumTrack.innerHTML = reel.map((it, k) =>
+      `<div class="drum-item" data-k="${k}"><span class="idx-badge">#${it.idx}</span><span>${escapeHtml(it.name)}</span></div>`
+    ).join('');
+
+    const vpH = drumTrack.parentElement.clientHeight;
+    const startY = (vpH / 2) - (ITEM_H / 2) - 2 * ITEM_H;
+    // Slight natural random micro-offset inside the 74px window, then snaps dead center
+    const endY = (vpH / 2) - (ITEM_H / 2) - targetPos * ITEM_H;
+    const dist = endY - startY;
+
+    const t0 = performance.now();
+    let lastSlotPassed = -1;
+
+    function easeOutQuint(x) { return 1 - Math.pow(1 - x, 5); }
+
+    function frame(now) {
+      const p = Math.min(1, (now - t0) / duration);
+      const eased = easeOutQuint(p);
+      const curY = startY + dist * eased;
+      drumTrack.style.transform = `translate3d(0, ${curY.toFixed(2)}px, 0)`;
+
+      const currentSlot = Math.round(((vpH / 2) - (ITEM_H / 2) - curY) / ITEM_H);
+      if (currentSlot !== lastSlotPassed && currentSlot >= 0 && currentSlot < reel.length) {
+        if (lastSlotPassed >= 0 && drumTrack.children[lastSlotPassed]) {
+          drumTrack.children[lastSlotPassed].classList.remove('is-selected');
+        }
+        if (drumTrack.children[currentSlot]) {
+          drumTrack.children[currentSlot].classList.add('is-selected');
+        }
+        playMechanicalTick(0.65 + 0.45 * p);
+        lastSlotPassed = currentSlot;
+      }
+
+      if (p < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        finishWin(winnerName, winnerIdx, `#${winnerIdx + 1}`);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function spinWheel(rawList) {
+    const list = rawList.slice(0, 36);
+    if (rawList.length > 36) {
+      showToast('Для >36 участников показаны первые 36 (для всех используйте «Барабан»)');
+    }
+    spinning = true;
+    btnSpin.disabled = true;
+    btnSpin.textContent = '🎡 Колесо крутится...';
+    setHostState('spinning');
+
+    const n = list.length;
+    const arc = (Math.PI * 2) / n;
+    const winnerIdx = cryptoRandInt(n);
+    const winnerName = list[winnerIdx];
+    const duration = parseInt(durSelect.value, 10) || 6500;
+
+    // Slice i center is at angle (i + 0.5)*arc - PI/2 in wheel-local coords.
+    // Pointer is at top (-PI/2). We need wheelAngle + (winnerIdx + 0.5)*arc === 0 (mod 2*PI)
+    const jitter = (Math.random() - 0.5) * arc * 0.62;
+    const baseTarget = -(winnerIdx + 0.5) * arc + jitter;
+    const extraTurns = (6 + cryptoRandInt(3)) * Math.PI * 2;
+    const curMod = ((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const normTarget = ((baseTarget % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const delta = extraTurns + ((normTarget - curMod + Math.PI * 2) % (Math.PI * 2));
+
+    const startAngle = wheelAngle;
+    const t0 = performance.now();
+    let lastSlice = -1;
+
+    function easeOutQuart(x) { return 1 - Math.pow(1 - x, 4); }
+
+    function frame(now) {
+      const p = Math.min(1, (now - t0) / duration);
+      wheelAngle = startAngle + delta * easeOutQuart(p);
+      drawWheel(wheelAngle, p >= 1 ? winnerIdx : -1);
+
+      const normA = ((-wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const curSlice = Math.floor(normA / arc) % n;
+      if (curSlice !== lastSlice) {
+        playMechanicalTick(0.6 + 0.5 * p);
+        wheelPtr.style.transform = 'translateX(-50%) rotate(-24deg)';
+        clearTimeout(wheelPtr._t);
+        wheelPtr._t = setTimeout(() => { wheelPtr.style.transform = 'translateX(-50%) rotate(0deg)'; }, 55);
+        lastSlice = curSlice;
+      }
+
+      if (p < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        finishWin(winnerName, winnerIdx, `#${winnerIdx + 1}`);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function spinNumber() {
+    const mn = parseInt(numMin.value, 10) || 1;
+    const mx = parseInt(numMax.value, 10) || 100;
+    if (mx <= mn) {
+      showToast('Число «До» должно быть больше «От»!');
+      return;
+    }
+    spinning = true;
+    btnSpin.disabled = true;
+    btnSpin.textContent = '🔢 Выбираем счастливый номер...';
+    numSub.textContent = 'Честный алгоритм Crypto RNG в работе...';
+    numDisp.classList.remove('pop');
+    setHostState('spinning');
+
+    const span = mx - mn + 1;
+    const winNum = mn + cryptoRandInt(span);
+    const duration = parseInt(durSelect.value, 10) || 6500;
+    const t0 = performance.now();
+    let nextTickAt = 0;
+
+    function frame(now) {
+      const elapsed = now - t0;
+      const p = Math.min(1, elapsed / duration);
+      if (p >= 1) {
+        numDisp.textContent = `№ ${winNum}`;
+        numDisp.classList.add('pop');
+        numSub.textContent = '🎉 Победитель определён!';
+        finishWin(`Комментарий / Билет № ${winNum}`, -1, `№${winNum}`);
+        return;
+      }
+      if (elapsed >= nextTickAt) {
+        const fake = mn + cryptoRandInt(span);
+        numDisp.textContent = `№ ${fake}`;
+        playMechanicalTick(0.6 + 0.45 * p);
+        // Interval grows dramatically from 32ms to 420ms for real suspense
+        const stepMs = 32 + Math.pow(p, 3.2) * 390;
+        nextTickAt = elapsed + stepMs;
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function finishWin(winnerName, removeIdx, tag) {
+    spinning = false;
+    btnSpin.disabled = false;
+    btnSpin.textContent = '⚡ Запустить розыгрыш!';
+
+    const nowStr = new Date().toLocaleString('ru-RU', {
+      day: '2-digit', month: '2-digit', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+
+    winners.push({ name: winnerName, prize: prizeInput.value.trim(), time: nowStr.slice(12, 17), fullTime: nowStr });
+    if (chkExclude.checked && removeIdx >= 0 && mode !== 'number') {
+      const arr = getParticipants();
+      if (arr[removeIdx] === winnerName) {
+        arr.splice(removeIdx, 1);
+        inputEl.value = arr.join('\n');
+      }
+    }
+
+    setHostState('winner', winnerName);
+    playVictoryChime();
+    launchConfetti();
+
+    // Populate modal
+    $('modal-place').textContent = `🏆 ПОБЕДИТЕЛЬ №${winners.length}`;
+    $('modal-winner').textContent = winnerName;
+    $('modal-prize').textContent = `🎁 ${prizeInput.value.trim() || 'Приз от «Вод Кавказа»'}`;
+    $('modal-stamp').textContent = `Воды Кавказа · Астрахань · ${nowStr} · Crypto RNG`;
+    $('winner-card').classList.remove('screenshot-clean');
+    $('winner-modal').classList.add('open');
+
+    saveState();
+    renderHistory();
+    const list = getParticipants();
+    if (mode !== 'number') {
+      $('count-pill').textContent = `👥 Участников: ${list.length}`;
+      $('panel-count').textContent = `${list.length} чел.`;
+    }
+  }
+
+  // ================= AMBIENT GLACIAL PARTICLES + VICTORY CONFETTI =================
+  const bgCanvas = $('bg-canvas');
+  const bgCtx = bgCanvas.getContext('2d');
+  const cfCanvas = $('confetti-canvas');
+  const cfCtx = cfCanvas.getContext('2d');
+  let particles = [];
+  let confetti = [];
+
+  function resizeCanvases() {
+    bgCanvas.width = cfCanvas.width = window.innerWidth;
+    bgCanvas.height = cfCanvas.height = window.innerHeight;
+  }
+  resizeCanvases();
+  window.addEventListener('resize', resizeCanvases);
+
+  for (let i = 0; i < 48; i++) {
+    particles.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 1.5 + Math.random() * 3.4,
+      vy: 0.25 + Math.random() * 0.75,
+      vx: (Math.random() - 0.5) * 0.45,
+      a: 0.18 + Math.random() * 0.42
+    });
+  }
+
+  function launchConfetti() {
+    const colors = ['#FDE047', '#38BDF8', '#FF4D5A', '#FFFFFF', '#34D399', '#F59E0B'];
+    const cx = cfCanvas.width / 2, cy = cfCanvas.height * 0.45;
+    for (let i = 0; i < 150; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const spd = 4 + Math.random() * 14;
+      confetti.push({
+        x: cx, y: cy,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd - 6,
+        w: 7 + Math.random() * 7,
+        h: 4 + Math.random() * 5,
+        rot: Math.random() * 6.28,
+        vrot: (Math.random() - 0.5) * 0.28,
+        color: colors[i % colors.length],
+        life: 1.0
+      });
+    }
+  }
+
+  function animLoop() {
+    bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+    for (const p of particles) {
+      p.y += theme === 'ny' ? p.vy * 1.25 : -p.vy * 0.65;
+      p.x += p.vx + Math.sin(p.y * 0.012) * 0.3;
+      if (p.y > bgCanvas.height + 10) { p.y = -10; p.x = Math.random() * bgCanvas.width; }
+      if (p.y < -10) { p.y = bgCanvas.height + 10; p.x = Math.random() * bgCanvas.width; }
+      bgCtx.beginPath();
+      bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      bgCtx.fillStyle = `rgba(255,255,255,${p.a})`;
+      bgCtx.fill();
+    }
+
+    if (confetti.length) {
+      cfCtx.clearRect(0, 0, cfCanvas.width, cfCanvas.height);
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.26;
+        c.vx *= 0.99;
+        c.rot += c.vrot;
+        c.life -= 0.0085;
+        if (c.life <= 0 || c.y > cfCanvas.height + 30) {
+          confetti.splice(i, 1);
+          continue;
+        }
+        cfCtx.save();
+        cfCtx.globalAlpha = Math.min(1, c.life * 1.4);
+        cfCtx.translate(c.x, c.y);
+        cfCtx.rotate(c.rot);
+        cfCtx.fillStyle = c.color;
+        cfCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        cfCtx.restore();
+      }
+    }
+    requestAnimationFrame(animLoop);
+  }
+  animLoop();
+
+  // ================= EVENT BINDINGS =================
+  document.querySelectorAll('.mode-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (spinning) return;
+      mode = btn.dataset.mode;
+      document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b === btn));
+      $('view-drum').style.display = mode === 'drum' ? 'block' : 'none';
+      $('view-wheel').style.display = mode === 'wheel' ? 'flex' : 'none';
+      $('view-number').style.display = mode === 'number' ? 'flex' : 'none';
+      refreshAll();
+    });
+  });
+
+  const DEFAULT_TITLES = {
+    ny: 'Новогодний розыгрыш · Воды Кавказа',
+    classic: 'Большой розыгрыш · Воды Кавказа'
+  };
+
+  $('btn-theme').addEventListener('click', () => {
+    theme = theme === 'ny' ? 'classic' : 'ny';
+    document.body.classList.toggle('theme-ny', theme === 'ny');
+    $('btn-theme').textContent = theme === 'ny' ? '🎄 Новый год' : '❄️ Классика';
+    const ledSrc = theme === 'ny' ? 'assets/lednik_ny.webp' : 'assets/lednik_classic.webp';
+    const annSrc = theme === 'ny' ? 'assets/anna_ny.webp' : 'assets/anna_classic.webp';
+    $('lednik-img').src = $('modal-lednik').src = ledSrc;
+    $('anna-img').src = $('modal-anna').src = annSrc;
+    const curT = displayTitle.textContent.trim();
+    if (curT === DEFAULT_TITLES.ny || curT === DEFAULT_TITLES.classic) {
+      displayTitle.textContent = DEFAULT_TITLES[theme];
+    }
+    if (!spinning) setHostState('idle');
+    saveState();
+  });
+
+  $('btn-stories').addEventListener('click', () => {
+    const on = document.body.classList.toggle('stories-mode');
+    $('btn-stories').classList.toggle('active', on);
+    setTimeout(refreshAll, 60);
+  });
+
+  $('btn-record').addEventListener('click', () => {
+    const on = document.body.classList.toggle('clean-record');
+    $('btn-record').classList.toggle('active', on);
+    $('btn-record').textContent = on ? '⚙️ Настройки' : '🎬 Запись';
+  });
+
+  $('btn-sound').addEventListener('click', () => {
+    soundOn = !soundOn;
+    $('btn-sound').classList.toggle('active', soundOn);
+    $('btn-sound').textContent = soundOn ? '🔊 Звук' : '🔇 Тихо';
+  });
+
+  btnSpin.addEventListener('click', startSpin);
+  inputEl.addEventListener('input', refreshAll);
+  numMin.addEventListener('input', refreshAll);
+  numMax.addEventListener('input', refreshAll);
+  prizeInput.addEventListener('input', () => {
+    displayPrize.textContent = prizeInput.value.trim() || 'Приз от «Вод Кавказа»';
+    saveState();
+  });
+  displayTitle.addEventListener('input', saveState);
+
+  $('btn-dedupe').addEventListener('click', () => {
+    const uniq = Array.from(new Set(getParticipants()));
+    inputEl.value = uniq.join('\n');
+    refreshAll();
+    showToast(`Готово! Осталось ${uniq.length} уникальных`);
+  });
+
+  $('btn-shuffle').addEventListener('click', () => {
+    const arr = getParticipants();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = cryptoRandInt(i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    inputEl.value = arr.join('\n');
+    refreshAll();
+    showToast('Список честно перемешан!');
+  });
+
+  $('btn-demo').addEventListener('click', () => {
+    inputEl.value = DEMO_LIST.join('\n');
+    refreshAll();
+    showToast('Загружен тестовый список (16 участников)');
+  });
+
+  $('btn-clear').addEventListener('click', () => {
+    inputEl.value = '';
+    refreshAll();
+  });
+
+  $('btn-close-modal').addEventListener('click', () => {
+    $('winner-modal').classList.remove('open');
+    setHostState('idle');
+    refreshAll();
+  });
+  $('winner-modal').addEventListener('click', e => {
+    if (e.target === $('winner-modal')) {
+      $('winner-modal').classList.remove('open');
+      setHostState('idle');
+      refreshAll();
+    }
+  });
+  $('btn-next-spin').addEventListener('click', () => {
+    $('winner-modal').classList.remove('open');
+    refreshAll();
+    setTimeout(startSpin, 220);
+  });
+  $('btn-shot-mode').addEventListener('click', () => {
+    $('winner-card').classList.add('screenshot-clean');
+    showToast('Кнопки скрыты — делайте скриншот! (тап вне карточки закроет)');
+  });
+  $('btn-copy-win').addEventListener('click', () => {
+    const w = winners[winners.length - 1];
+    if (!w) return;
+    const txt = `🏆 Итоги розыгрыша «Воды Кавказа» (Астрахань)!\nПобедитель №${winners.length}: ${w.name}\n🎁 Приз: ${w.prize}\n🕒 ${w.fullTime}`;
+    navigator.clipboard?.writeText(txt).then(() => showToast('Итоги скопированы!')).catch(() => showToast('Скопируйте текст вручную'));
+  });
+  $('btn-copy-all').addEventListener('click', () => {
+    if (!winners.length) { showToast('Пока нет победителей'); return; }
+    const lines = ['🏆 Итоги розыгрыша «Воды Кавказа» (Астрахань):', ''];
+    winners.forEach((w, i) => lines.push(`${i + 1}. ${w.name} — ${w.prize} (${w.time})`));
+    navigator.clipboard?.writeText(lines.join('\n')).then(() => showToast('Все итоги скопированы!')).catch(() => {});
+  });
+  $('btn-reset-hist').addEventListener('click', () => {
+    winners = [];
+    saveState();
+    renderHistory();
+    showToast('История очищена');
+  });
+
+  // Init
+  loadState();
+  refreshAll();
+  setHostState('idle');
+})();
+</script>
+</body>
+</html>
