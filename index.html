@@ -1108,16 +1108,18 @@
         const p = tickIdx / Math.max(1, tickTimes.length - 1);
 
         if (isLast) {
-          // Display the exact winning number ON the final tick — never jumps afterwards!
+          // Stop cleanly on the winning number and hold visibly for 1 full second BEFORE victory animation
           numDisp.textContent = `№ ${winNum}`;
-          numDisp.classList.add('pop');
-          numSub.textContent = `🎉 Остановился на Билете № ${winNum}!`;
+          numSub.textContent = `Выпал Билет № ${winNum}`;
           playMechanicalTick(1.15);
-          setHostState('winner', `Билет № ${winNum}`);
-          playVictoryChime();
-          launchConfetti();
-          // Hold the stopped winning number visibly on screen for 900ms before opening modal
-          setTimeout(() => finishWin(winNum), 900);
+          setTimeout(() => {
+            numDisp.classList.add('pop');
+            numSub.textContent = `🎉 Победитель — Билет № ${winNum}!`;
+            setHostState('winner', `Билет № ${winNum}`);
+            playVictoryChime();
+            launchConfetti();
+            finishWin(winNum);
+          }, 1000);
           return;
         } else {
           let fake = mn + cryptoRandInt(span);
