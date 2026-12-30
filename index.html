@@ -772,7 +772,6 @@
       <div class="panel-title" style="margin-bottom:8px;">
         <span>🏆 Победители (<span id="hist-count">0</span>)</span>
         <div style="display:flex; gap:6px;">
-          <button class="chip-btn" id="btn-copy-all" style="padding:5px 10px;">📋 Копировать</button>
           <button class="chip-btn" id="btn-reset-hist" style="padding:5px 10px;">Сброс</button>
         </div>
       </div>
@@ -796,9 +795,6 @@
     <div class="winner-stamp" id="modal-stamp">Воды Кавказа · Астрахань</div>
     <div class="winner-actions">
       <button class="w-btn primary" id="btn-next-spin">🎉 Крутить дальше</button>
-      <button class="w-btn secondary" id="btn-copy-win">📋 Скопировать</button>
-      <button class="w-btn secondary" id="btn-shot-mode">📸 Чистый скрин</button>
-      <button class="w-btn secondary" id="btn-close-modal">Закрыть</button>
     </div>
   </div>
 </div>
@@ -1086,25 +1082,56 @@
 
     const span = mx - mn + 1;
     const duration = parseInt(durSelect.value, 10) || 6500;
+
+    // Pre-build natural decelerating tick schedule ending cleanly on the final tick
+    const tickTimes = [0];
+    let acc = 0;
+    while (true) {
+      const p = Math.min(1, acc / duration);
+      const step = 36 + Math.pow(p, 3.1) * 380;
+      if (acc + step >= duration) break;
+      acc += step;
+      tickTimes.push(acc);
+    }
+    // Final tick lands cleanly at the end of the deceleration curve — THAT displayed number wins!
+    const lastStep = 36 + Math.pow(1, 3.1) * 380;
+    tickTimes.push(acc + lastStep);
+
     const t0 = performance.now();
-    let nextTickAt = 0;
+    let tickIdx = 0;
+    let lastShown = null;
 
     function frame(now) {
       const elapsed = now - t0;
-      const p = Math.min(1, elapsed / duration);
-      if (p >= 1) {
-        numDisp.textContent = `№ ${winNum}`;
-        numDisp.classList.add('pop');
-        numSub.textContent = '🎉 Победитель определён!';
-        finishWin(winNum);
-        return;
-      }
-      if (elapsed >= nextTickAt) {
-        const fake = mn + cryptoRandInt(span);
-        numDisp.textContent = `№ ${fake}`;
-        playMechanicalTick(0.6 + 0.45 * p);
-        const stepMs = 32 + Math.pow(p, 3.2) * 390;
-        nextTickAt = elapsed + stepMs;
+      while (tickIdx < tickTimes.length && elapsed >= tickTimes[tickIdx]) {
+        const isLast = tickIdx === tickTimes.length - 1;
+        const p = tickIdx / Math.max(1, tickTimes.length - 1);
+
+        if (isLast) {
+          // Display the exact winning number ON the final tick — never jumps afterwards!
+          numDisp.textContent = `№ ${winNum}`;
+          numDisp.classList.add('pop');
+          numSub.textContent = `🎉 Остановился на Билете № ${winNum}!`;
+          playMechanicalTick(1.15);
+          setHostState('winner', `Билет № ${winNum}`);
+          playVictoryChime();
+          launchConfetti();
+          // Hold the stopped winning number visibly on screen for 900ms before opening modal
+          setTimeout(() => finishWin(winNum), 900);
+          return;
+        } else {
+          let fake = mn + cryptoRandInt(span);
+          if (span > 1) {
+            // Avoid repeating the same digit twice in a row, and never show winNum right before the final tick
+            for (let tries = 0; tries < 6 && (fake === lastShown || (tickIdx === tickTimes.length - 2 && fake === winNum)); tries++) {
+              fake = mn + cryptoRandInt(span);
+            }
+          }
+          lastShown = fake;
+          numDisp.textContent = `№ ${fake}`;
+          playMechanicalTick(0.6 + 0.45 * p);
+        }
+        tickIdx++;
       }
       requestAnimationFrame(frame);
     }
@@ -1120,15 +1147,10 @@
     const prizeText = prizeInput.value.trim() || 'Приз от «Вод Кавказа»';
     winners.push({ num: winNum, name: winnerName, prize: prizeText });
 
-    setHostState('winner', winnerName);
-    playVictoryChime();
-    launchConfetti();
-
     $('modal-place').textContent = `🏆 ПОБЕДИТЕЛЬ №${winners.length}`;
     $('modal-winner').textContent = winnerName;
     $('modal-prize').textContent = `🎁 ${prizeText}`;
     $('modal-stamp').textContent = 'Воды Кавказа · Астрахань';
-    $('winner-card').classList.remove('screenshot-clean');
     $('winner-modal').classList.add('open');
 
     refreshAll();
@@ -1269,11 +1291,6 @@
   });
   displayTitle.addEventListener('input', saveState);
 
-  $('btn-close-modal').addEventListener('click', () => {
-    $('winner-modal').classList.remove('open');
-    setHostState('idle');
-    refreshAll();
-  });
   $('winner-modal').addEventListener('click', e => {
     if (e.target === $('winner-modal')) {
       $('winner-modal').classList.remove('open');
@@ -1285,22 +1302,6 @@
     $('winner-modal').classList.remove('open');
     refreshAll();
     setTimeout(startSpin, 220);
-  });
-  $('btn-shot-mode').addEventListener('click', () => {
-    $('winner-card').classList.add('screenshot-clean');
-    showToast('Кнопки скрыты — делайте скриншот! (тап вне карточки закроет)');
-  });
-  $('btn-copy-win').addEventListener('click', () => {
-    const w = winners[winners.length - 1];
-    if (!w) return;
-    const txt = `🏆 Итоги розыгрыша «Воды Кавказа» (Астрахань)!\nПобедитель №${winners.length}: ${w.name}\n🎁 Приз: ${w.prize}`;
-    navigator.clipboard?.writeText(txt).then(() => showToast('Итоги скопированы!')).catch(() => showToast('Скопируйте текст вручную'));
-  });
-  $('btn-copy-all').addEventListener('click', () => {
-    if (!winners.length) { showToast('Пока нет победителей'); return; }
-    const lines = ['🏆 Итоги розыгрыша «Воды Кавказа» (Астрахань):', ''];
-    winners.forEach((w, i) => lines.push(`${i + 1}. ${w.name} — ${w.prize}`));
-    navigator.clipboard?.writeText(lines.join('\n')).then(() => showToast('Все итоги скопированы!')).catch(() => {});
   });
   $('btn-reset-hist').addEventListener('click', () => {
     winners = [];
